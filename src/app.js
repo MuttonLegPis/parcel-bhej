@@ -5,6 +5,7 @@ const { createDatabase } = require('./db');
 const { hashPassword, verifyPassword, signToken, sanitizeUser } = require('./auth');
 const { writeAudit } = require('./audit');
 const { securityHeaders, createAuthMiddleware } = require('./middleware');
+const { createPhase2Router } = require('./routes/phase2');
 
 function createApp(overrides = {}) {
   const config = loadConfig(overrides);
@@ -90,6 +91,8 @@ function createApp(overrides = {}) {
       })),
     });
   });
+
+  app.use('/api', createPhase2Router(db, { requireAuth, requireRole }));
 
   const publicDir = path.join(__dirname, '..', 'public');
   app.use(express.static(publicDir));
