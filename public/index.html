@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LMS — Logistics Management System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">LMS</span>
+      <div>
+        <strong>Logistics Management System</strong>
+        <small>Domestic Parcel Lifecycle Portal</small>
+      </div>
+    </div>
+    <div id="userBar" class="user-bar hidden">
+      <span id="userRole" class="badge"></span>
+      <span id="userName"></span>
+      <button id="logoutBtn" class="btn btn-secondary">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginView" class="card login-card">
+      <h1>Sign In</h1>
+      <p class="muted">Authenticated role-based access for B2B clients, ops, warehouse, fleet, delivery, finance, and admins.</p>
+      <form id="loginForm" class="stack">
+        <label>
+          Email
+          <input id="loginEmail" type="email" required placeholder="admin@lms.local" value="admin@lms.local">
+        </label>
+        <label>
+          Password
+          <input id="loginPassword" type="password" required placeholder="Password123!" value="Password123!">
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <div id="loginError" class="alert hidden"></div>
+      <div class="demo-accounts">
+        <strong>Demo Accounts</strong> (password: <code>Password123!</code>):
+        <div class="chip-grid" id="demoChips"></div>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <nav id="tabNav" class="tabs"></nav>
+      <div id="flash" class="alert hidden"></div>
+      <div id="panelContainer"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
