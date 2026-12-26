@@ -7,6 +7,7 @@ const { writeAudit } = require('./audit');
 const { securityHeaders, createAuthMiddleware } = require('./middleware');
 const { createPhase2Router } = require('./routes/phase2');
 const { createPhase3Router } = require('./routes/phase3');
+const { createPhase4Router } = require('./routes/phase4');
 
 function createApp(overrides = {}) {
   const config = loadConfig(overrides);
@@ -95,6 +96,7 @@ function createApp(overrides = {}) {
 
   app.use('/api', createPhase2Router(db, { requireAuth, requireRole }));
   app.use('/api', createPhase3Router(db, { requireAuth, requireRole }));
+  app.use('/api', createPhase4Router(db, { requireAuth, requireRole }));
 
   const publicDir = path.join(__dirname, '..', 'public');
   app.use(express.static(publicDir));
